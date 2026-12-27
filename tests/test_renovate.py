@@ -10,6 +10,14 @@ FSDK_CONTAINERS = "https://github.com/projectbluefin/fsdk-containers"
 
 
 class RenovateContractTests(unittest.TestCase):
+    def test_dependency_commits_are_signed_off_by_the_bot_author(self):
+        config = json.loads((ROOT / "renovate.json").read_text())
+        self.assertEqual(
+            config["gitAuthor"],
+            "mergeraptor[bot] <267480593+mergeraptor[bot]@users.noreply.github.com>",
+        )
+        self.assertEqual(config["commitBody"], "Signed-off-by: {{{gitAuthor}}}")
+
     def test_runner_rule_keeps_ubuntu_24_04(self):
         rules = json.loads((ROOT / "renovate.json").read_text())["packageRules"]
         runner_rule = next(r for r in rules if r.get("matchDatasources") == ["github-runners"])

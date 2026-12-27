@@ -3,6 +3,8 @@
   "extends": [
     "local>projectbluefin/renovate-config"
   ],
+  "gitAuthor": "mergeraptor[bot] <267480593+mergeraptor[bot]@users.noreply.github.com>",
+  "commitBody": "Signed-off-by: {{{gitAuthor}}}",
   "forkProcessing": "enabled",
   "baseBranchPatterns": [
     "main"
