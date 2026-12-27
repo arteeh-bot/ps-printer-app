@@ -38,22 +38,22 @@ read from the upstream sources at the pinned refs:
 |-----------|---------------------------|-----------------------------|
 | HPLIP `hpps` filter (`/usr/lib/cups/filter/hpps`) | `elements/printer-app/hplip-ps.bst`: `salsa:printing-team/hplip.v2.git` `debian/3.26.4+dfsg0-3` (`f27f786d5f10`) | Unresolved: `debian/copyright` lists `prnt/hpps/*` as BSD-3-clause, and `hppsfilter.c` carries HP's BSD-3-clause notice; the psutils-derived files (`psbooklet.c`, `psspec.c`, `psutil.c`, `pserror.c` and their headers) say "Copyright (C) Angus J. C. Duggan 1991-1995" and "See file LICENSE for details", and no such LICENSE is in the tree; HPLIP's own `copyright` file lists `prnt` among the directories the GPL applies to |
 | HPLIP PostScript PPDs (520 files from `prnt/ps`, in `/usr/share/ppd/hplip-ps-ppds`) | same | Mixed, see below |
-| Foomatic-db PostScript manufacturer PPDs (4,026 files from `db/source/PPD`, minus `*/PDF`, `*/PXL` and `*/PCL5`, in `/usr/share/ppd/foomatic-ps-ppds`) | `elements/printer-app/foomatic-ps-ppds.bst`, via fsdk-containers `printing/foomatic-db.bst` → FSDK 26.08.1 `components/foomatic-db.bst`: `github:OpenPrinting/foomatic-db.git` `20240504-10-g76dd1e31354c` | Mixed: foomatic-db `COPYING` and `README` say the GPL (version 2 text in `COPYING`) applies to most of the package, "exception are the PPD files in db/source/PPD, they can have different licenses (mostly MIT)"; only those PPD files are shipped. See below |
+| Foomatic-db PostScript manufacturer PPDs (4,026 files from `db/source/PPD`, minus `*/PDF`, `*/PXL` and `*/PCL5`, in `/usr/share/ppd/foomatic-ps-ppds`) | `elements/printer-app/foomatic-ps-ppds.bst`, via fsdk-containers `printing/foomatic-db.bst` → FSDK `components/foomatic-db.bst`: `github:OpenPrinting/foomatic-db.git` `20240504-10-g76dd1e31354c` | Mixed: foomatic-db `COPYING` and `README` say the GPL (version 2 text in `COPYING`) applies to most of the package, "exception are the PPD files in db/source/PPD, they can have different licenses (mostly MIT)"; only those PPD files are shipped. See below |
 | pyppd runtime inside both PPD archives | `elements/printer-app/pyppd.bst`: `github:OpenPrinting/pyppd.git` `29ccf6cf8578` | MIT (`LICENSE.txt`); the archives embed pyppd's `pyppd-ppdfile.in` and `compressor.py` |
 
-The shared printing base comes from fsdk-containers
-(`fsdk-containers.bst:printing/base.bst`, junction ref `8a02f5e18b6d` in
-`elements/fsdk-containers.bst`), built from FSDK 26.08.1 elements:
+The shared printing base (`fsdk-containers.bst:printing/base.bst`) comes from
+the revision pinned in `elements/fsdk-containers.bst`. That revision's
+`elements/freedesktop-sdk.bst` pins the FSDK version used for the base:
 
 | Component | Pinned upstream | License per upstream source |
 |-----------|-----------------|-----------------------------|
 | CUPS | `OpenPrinting/cups` `v2.4.19` | Apache-2.0 (`LICENSE`) with the CUPS exceptions in `NOTICE` |
 | cups-filters (incl. `foomatic-rip`), libcupsfilters, libppd | `OpenPrinting/cups-filters` `2.0.1`, `OpenPrinting/libcupsfilters` `2.2.1`, `OpenPrinting/libppd` `2.1.1` | `Apache-2.0-with-GPL2-LGPL2-Exception` (every `COPYING` stanza) |
-| Ghostscript | `ArtifexSoftware/ghostpdl` `ghostpdl-10.07.1` | AGPL-3.0-or-later (`LICENSE`, `doc/COPYING`), with the CMap, font and `jpegxr` exceptions listed in `LICENSE` |
-| mutool | `ArtifexSoftware/mupdf` `1.27.2` | GNU AGPL version 3 (`COPYING`) |
+| Ghostscript | `ArtifexSoftware/ghostpdl` `ghostpdl-10.08.0` | AGPL-3.0-or-later (`LICENSE`, `doc/COPYING`), with the CMap, font and `jpegxr` exceptions listed in `LICENSE` |
+| mutool | `ArtifexSoftware/mupdf` `1.28.7` | GNU AGPL version 3 (`COPYING`) |
 | avahi | `lathiat/avahi` `v0.8` | LGPL-2.1 (`LICENSE`) |
-| PAPPL | `michaelrsweet/pappl` `v1.4.12` | Apache-2.0 (`LICENSE`) with the optional exceptions in `NOTICE` |
-| pappl-retrofit (also the shipped `testpage.pdf`) | `OpenPrinting/pappl-retrofit` `1626b338fc8b` | `Apache-2.0-with-GPL2-LGPL2-Exception` (`COPYING`) |
+| PAPPL | `michaelrsweet/pappl` `v1.4.13` | Apache-2.0 (`LICENSE`) with the optional exceptions in `NOTICE` |
+| pappl-retrofit (also the shipped `testpage.pdf`) | `OpenPrinting/pappl-retrofit` `c05249d7c577` | `Apache-2.0-with-GPL2-LGPL2-Exception` (`COPYING`) |
 
 The rest of the image (the FSDK runtime, D-Bus, Python, catatonit, CA
 certificates, tzdata, xz) is under each component's own upstream terms and is
