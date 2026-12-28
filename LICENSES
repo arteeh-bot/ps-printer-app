@@ -113,5 +113,4 @@ The source-level trace above is based on the pinned upstream sources named in
 the elements. Verifying the licenses actually present in the built image and in
 the signed SBOM on both release architectures (amd64 and arm64) must be done at
 release time, from the published OCI image and its SBOM, not by inspecting this
-repository. See `projectbluefin/ps-printer-app#27` for the security sign-off
-that gates public promotion.
+repository.
