@@ -78,6 +78,7 @@ validate:
     tests/fsdk-pin.sh
     tests/stage-fsdk-version.sh
     tests/publish-sbom.sh
+    tests/sbom-retry.sh
     tests/source-pins-test.sh
     tests/source-pins.sh
     names="$(just bst show --deps all --format '%{name}' oci/ps-printer-app.bst)"
@@ -265,7 +266,12 @@ sbom:
         -e REVISION="$revision" \
         "{{ bst2_image }}" \
         bash -c '
-            pip install --quiet --no-build-isolation --no-deps git+https://gitlab.com/BuildStream/buildstream-sbom.git@0706fec3bedf6f73bd9d2fed32c2aed585feef8d
+            for attempt in 1 2 3; do
+                pip install --quiet --no-build-isolation --no-deps git+https://gitlab.com/BuildStream/buildstream-sbom.git@0706fec3bedf6f73bd9d2fed32c2aed585feef8d && break
+                echo "buildstream-sbom install failed (attempt ${attempt}/3)" >&2
+                if [[ "$attempt" -eq 3 ]]; then exit 1; fi
+                sleep 5
+            done
             buildstream-sbom oci/ps-printer-app.bst \
                 --spdx-name ps-printer-app \
                 --spdx-namespace "https://github.com/projectbluefin/ps-printer-app/sbom/${REVISION}" \
